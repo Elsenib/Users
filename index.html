@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Test App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">JavaScript</p>
+          <h1>25 sualliq test</h1>
+        </div>
+        <div class="test-info">
+          <label class="test-picker">
+            <span>Test sec</span>
+            <select id="testSelect" aria-label="Test sec"></select>
+          </label>
+          <span id="answeredCount">0 / 25 cavab</span>
+        </div>
+      </section>
+
+      <section id="quiz" class="quiz"></section>
+
+      <section class="actions">
+        <button id="finishBtn" type="button">Testi bitir</button>
+        <button id="newBtn" type="button" class="secondary">Yeni test</button>
+      </section>
+
+      <section id="result" class="result hidden"></section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
