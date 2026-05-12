@@ -267,7 +267,7 @@
       q("Bu kod ne verecek? const nums = [10, 20, 30]; console.log(nums[1]);", ["20", "10", "30", "undefined"], 0),
       q("Bu kod ne verecek? const items = ['a']; items.push('b'); console.log(items.length);", ["2", "1", "b", "undefined"], 0),
       q("Bu kod ne verecek? const user = { name: 'Nigar', age: 21 }; console.log(user.name);", ["Nigar", "name", "21", "undefined"], 0),
-      q("Bu kod ne verecek? console.log(' js '.trim());", ["js", " js ", "JS", ""], 0),
+      q("Bu kod ne verecek? console.log(' js '.trim());", ["js", "' js '", "JS", ""], 0),
       q("Bu kod ne verecek? console.log('code'.toUpperCase());", ["CODE", "code", "Code", "undefined"], 0),
       q("Bu kod ne verecek? console.log(Number('25') + 5);", ["30", "255", "NaN", "undefined"], 0),
       q("Bu kod ne verecek? console.log(parseInt('12px') + 3);", ["15", "12px3", "NaN", "123"], 0),
@@ -375,6 +375,47 @@
     ]
   }
 ];
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+
+  return array;
+}
+
+// Butun test suallarini birlesdir
+const allQuestions = testSets.flatMap(test => test.questions);
+
+// Qarishdir
+shuffleArray(allQuestions);
+
+// Yeniden testlere bol
+const questionsPerTest = 20;
+
+testSets.forEach((test, index) => {
+  test.questions = allQuestions.slice(
+    index * questionsPerTest,
+    (index + 1) * questionsPerTest
+  );
+});
+
+// function shuffleArray(array) {
+//   for (let i = array.length - 1; i > 0; i--) {
+//     const j = Math.floor(Math.random() * (i + 1));
+//     [array[i], array[j]] = [array[j], array[i]];
+//   }
+
+//   return array;
+// }
+
+// // TEST SUALLARINI QARISDIR
+// // Açıq suallara toxunmur
+
+// testSets.forEach((test) => {
+//   shuffleArray(test.questions);
+// });
 
 const openQuestionSets = [
   [
@@ -524,7 +565,7 @@ function renderTest() {
     `).join("");
 
     return `
-      <article class="question">
+      <article class="question" >
         <h2>${questionIndex + 1}. ${question.text}</h2>
         <div class="options">${optionsHtml}</div>
       </article>

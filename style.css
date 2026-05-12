@@ -20,14 +20,17 @@ body {
 }
 
 .topbar {
+  width: 99.5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
   padding: 22px;
-  background: #ffffff;
+  background: #ffffffb7;
   border: 1px solid #dbe4f0;
   border-radius: 8px;
+  position: sticky;
+  top: 0;
 }
 .topbar:hover {
   background: #f0f3f9;
@@ -99,13 +102,16 @@ h1 {
 }
 
 .quiz {
-  display: grid;
+
+  display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   margin-top: 18px;
   
 }
 
 .question {
+  width: 49%;
   padding: 18px;
   background: #ffffff;
   border: 1px solid #dbe4f0;
@@ -149,6 +155,7 @@ h1 {
 }
 
 .actions {
+  width: 99.5%;
   position: sticky;
   bottom: 0;
   display: flex;
@@ -156,7 +163,10 @@ h1 {
   gap: 10px;
   margin-top: 18px;
   padding: 14px 0;
-  background: #f3f6fb;
+  background: #f3f6fbb8;
+  border-radius: 7px;
+  border-top: 1px solid #dbe4f0;
+  
 }
 
 button {
@@ -170,6 +180,7 @@ button {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+  
 }
 
 button:hover {
